@@ -1,0 +1,72 @@
+{
+  "name": "electron-native-virtual-camera-streaming-demo",
+  "version": "1.0.0",
+  "description": "Vincent Virtual Camera Studio - Screen/Video/RTMP to DirectShow virtual camera",
+  "main": "main.js",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "native:build": "powershell -ExecutionPolicy Bypass -File scripts\\build-native.ps1",
+    "native:register": "powershell -ExecutionPolicy Bypass -File scripts\\register-vcam.ps1",
+    "native:unregister": "powershell -ExecutionPolicy Bypass -File scripts\\unregister-vcam.ps1",
+    "package": "electron-builder",
+    "check": "node --check main.js && node --check preload.js && node --check src\\\\camera-output.js && node --check src\\\\app.js && node --check src\\\\vcam-registry.js"
+  },
+  "build": {
+    "appId": "com.vincent.vcam.studio",
+    "productName": "vincent-native-visual-camera-demo-v1 Studio",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!native/virtual-camera/build/**/*.obj",
+      "!native/virtual-camera/build/**/*.tlog",
+      "!native/virtual-camera/build-x86/**/*.obj",
+      "!native/virtual-camera/build-x86/**/*.tlog"
+    ],
+    "extraResources": [
+      {
+        "from": "native/",
+        "to": "native/",
+        "filter": [
+          "**/VincentVirtualCameraRuntime.dll",
+          "**/VincentFrameWriter.exe"
+        ]
+      },
+      {
+        "from": "vendor/ffmpeg/",
+        "to": "vendor/ffmpeg/",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": true,
+      "include": "build/installer.nsh"
+    }
+  },
+  "devDependencies": {
+    "electron": "42.5.0",
+    "electron-builder": "^26.15.3"
+  },
+  "license": "MIT",
+  "author": "Vincent",
+  "keywords": [
+    "electron",
+    "directshow",
+    "virtual-camera",
+    "windows",
+    "ffmpeg",
+    "screen-capture",
+    "rtmp"
+  ],
+  "os": [
+    "win32"
+  ]
+}
